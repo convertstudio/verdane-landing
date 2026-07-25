@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: theme('colors.pine.DEFAULT');
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: theme('colors.brass.light');
+    color: theme('colors.pine.DEFAULT');
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.brass.DEFAULT');
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Shared page container width, mirrors the original .wrap */
+  .wrap {
+    @apply mx-auto w-full max-w-wrap px-6;
+  }
+
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .section-tight {
+    @apply py-11 md:py-16;
+  }
+
+  .eyebrow {
+    @apply mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-moss;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-[18px] bg-brass;
+  }
+
+  .eyebrow--center {
+    @apply justify-center;
+  }
+
+  .eyebrow--on-dark {
+    @apply text-brass-light;
+  }
+
+  .eyebrow--on-dark::before {
+    @apply bg-brass-light;
+  }
+}
