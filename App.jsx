@@ -1,3 +1,4 @@
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import UtilityBar from './components/UtilityBar.jsx'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
@@ -38,6 +39,7 @@ export default function App() {
 
       <Footer />
       <StickyAddToCart />
+      <SpeedInsights />
     </>
   )
 }
